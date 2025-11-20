@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pair Up Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Glow Background -->
+  <div class="bg-orbit bg1"></div>
+  <div class="bg-orbit bg2"></div>
+  <div class="bg-orbit bg3"></div>
+
+  <!-- Main Game Container -->
+  <div class="game-container">
+
+    <div class="left-panel">  <!-- // for hard and medium level layout shifting -->
+
+    <!-- Header -->
+    <header class="header header-box">
+      <h1 class="title">PAIR UP</h1>
+
+      <!-- Sidebar Menu Button 🎮 -->
+      <button id="menuBtn" class="menu-btn">🎮</button>
+    </header>
+
+    <!-- Center Game HUD -->
+    <div class="hud">
+      <!-- <div class="hud-box">
+        <span>Total</span>
+        <strong id="scoreValue">0</strong>
+      </div> -->
+
+      <div id="totalBox" class="hud-box player-box">
+        <span id="total">Total</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+
+
+      <div id="p1Box" class="hud-box player-box">
+        <span>P1</span>
+        <strong id="p1Score">0</strong>
+      </div>
+
+      <div id="p2Box" class="hud-box player-box">
+        <span>P2</span>
+        <strong id="p2Score">0</strong>
+      </div>
+
+      <button id="resetBtn" class="neon-btn small">Reset</button>
+    </div>
+
+    <!-- Big Start Button (default: Single / Easy / Animals) -->
+    <div class="center-start">
+      <button id="quickStartBtn" class="neon-btn big">START GAME</button>
+    </div>
+
+
+    </div>
+
+
+    <div class="right-panel">    <!-- // for hard and medium level layout shifting -->
+    <!-- Card Grid -->
+    <div id="cardGrid" class="grid"></div>
+  </div>
+
+  </div>
+
+
+  <!-- Sidebar Settings Panel -->
+  <div id="sidebar" class="sidebar">
+    <h2>⚙ Game Settings</h2>
+
+    <label>Players</label>
+    <select id="playersSelect">
+      <option value="1">Single</option>
+      <option value="2">Two</option>
+    </select>
+
+    <label>Level</label>
+    <select id="levelSelect">
+      <option value="easy">Easy (3x4)</option>
+      <option value="medium">Medium (4x4)</option>
+      <option value="hard">Hard (4x6)</option>
+    </select>
+
+    <label>Category</label>
+    <select id="categorySelect">
+      <option value="animals">Animals 🐼</option>
+      <option value="fruits">Fruits 🍌</option>
+      <option value="vehicles">Vehicles 🚗</option>
+      <option value="emojis">Emojis 😎</option>
+    </select>
+
+    <button id="startBtn" class="neon-btn">Start Game</button>
+    <button id="closeSidebar" class="neon-btn danger">Close</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

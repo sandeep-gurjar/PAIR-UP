@@ -1,0 +1,338 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --neon-blue: #f4f7f8;
+  /* #38bdf8 neon blue me ye use tha pehle*/ 
+  --neon-pink: #bb56bd;
+  /* #fb37ff neon pink tha pehle */
+  --neon-purple: #7c3aed;
+  --text-color: #ffffff;
+  --card-width: 110px;
+  --card-height: 140px;
+}
+
+body {
+  background: #000;
+  color: var(--text-color);
+  font-family: "Orbitron", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Glow Background */
+.bg-orbit {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(85px);
+  opacity: 0.25;
+  z-index: -1;
+}
+.bg1 { width: 380px; height: 380px; background: var(--neon-blue); top: -70px; left: -50px; }
+.bg2 { width: 420px; height: 420px; background: var(--neon-pink); bottom: -80px; right: -50px; }
+.bg3 { width: 300px; height: 300px; background: var(--neon-purple); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* Game Layout */
+.game-container {
+  width: 900px;
+  text-align: center;
+}
+
+/* this code is for layout shifting for medium and hard levels */
+
+/* MEDIUM + HARD MODE (when .split-layout is added by JS) */
+.game-container.split-layout {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* better center */
+  text-align: center;
+}
+
+.game-container.split-layout .left-panel {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-container.split-layout .right-panel {
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  margin-bottom: 30px;
+}
+
+.header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 22px;
+  border: 2px solid var(--neon-blue);
+  border-radius: 20px;
+  width: 60%;
+  margin: 0 auto;
+  margin-bottom: 30px;
+  background: rgba(10, 14, 40, 0.6);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 5px var(--neon-blue),
+    inset 0 0 5px rgba(255, 0, 255, 0.4);
+}
+
+
+
+.title {
+  font-size: 50px;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 1px var(--neon-blue);
+}
+
+
+/* Sidebar Button */
+.menu-btn {
+  background: transparent;
+  border: 1px solid var(--neon-blue);
+  color: var(--neon-blue);
+  padding: 6px 14px;
+  margin-left: 50px;
+  
+  font-size: 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.menu-btn:hover {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* HUD Bar */
+.hud {
+  margin: 12px auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+}
+
+.hud-box {
+  width: 85px;
+  text-align: center;
+}
+
+
+
+
+.hud-box span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neon-blue);
+  text-shadow: 0 0 1px var(--neon-blue);
+}
+
+.hud-box strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--neon-pink);
+  text-shadow: 0 0 1px var(--neon-pink);
+}
+
+
+
+/* Player box highlight */
+.player-box {
+  border-radius: 13px;
+  padding: 3px 0 6px;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.7);
+  transition: 0.25s;
+}
+.player-box.active-player {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 12px var(--neon-blue);
+}
+
+#totalBox {
+  box-shadow: none !important;
+}
+
+/* Buttons */
+.neon-btn {
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000;
+}
+.neon-btn:hover {
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+.neon-btn.small {
+  padding: 6px 14px;
+  font-size: 20px;
+}
+
+.neon-btn.danger {
+  background: var(--neon-purple);
+  color: #fff;
+}
+
+/* Big Start Button */
+.center-start {
+  margin: 30px auto 30px;
+ 
+ 
+}
+.neon-btn.big {
+  padding: 14px 44px;
+  font-size: 20px;
+  border-radius: 24px;
+  box-shadow: 0 0 1px var(--neon-pink);
+}
+.neon-btn.big:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 2px var(--neon-blue);
+}
+
+/* Cards Grid */
+.grid {
+  display: grid;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Cards */
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  perspective: 1200px;
+  cursor: pointer;
+}
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .45s ease;
+}
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  font-size: 46px;
+}
+.back {
+  background: rgba(25, 35, 70, 0.85);
+  border: 2px solid var(--neon-blue);
+  color: var(--neon-blue);
+  text-shadow: 0 0 1px var(--neon-blue);
+}
+.front {
+  background: rgba(50, 20, 80, 0.95);
+  border: 2px solid var(--neon-pink);
+  transform: rotateY(180deg);
+  box-shadow: 0 0 5px var(--neon-pink);
+}
+.matched .front {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 5px var(--neon-blue);
+}
+
+.grid.disabled {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100vh;
+  padding: 22px;
+  background: rgba(8, 12, 36, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 2px var(--neon-pink);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: 0.4s ease;
+  z-index: 10;
+}
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar h2 {
+  margin-bottom: 10px;
+  color: var(--neon-blue);
+  text-shadow: 0 0 2px var(--neon-blue);
+}
+.sidebar label {
+  font-size: 20px;
+  margin-top: 4px;
+  text-align: left;
+}
+.sidebar select {
+    font-size: 15px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #111827;
+  border: 1px solid var(--neon-blue);
+  color: var(--text-color);
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+  :root {
+    --card-width: 90px;
+    --card-height: 110px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .hud {
+    gap: 14px;
+  }
+}
+
+
+
